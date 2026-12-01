@@ -11,7 +11,7 @@ project).
 
 ## Dependencies
 
-- [`chipz`](https://github.com/froydnj/chipz) — zlib/deflate inflate (PNG `IDAT`).
+- [`cram`](../cram) — zlib/deflate inflate (PNG `IDAT`).
 - [`scribe`](../scribe) — RGBA rasterizer canvas (SVG rendering target).
 - [`stencil`](../stencil) — pure-CL SVG parser + renderer.
 - [`webp-pure`](../webp-pure) — pure-CL WebP (VP8) decoder.
@@ -51,6 +51,19 @@ alpha, row-major RGBA.
 ;; Raw bytes from a fetch, dispatched on MIME or magic bytes -> IMG
 (pigment:decode-image-bytes byte-vector "image/jpeg")
 ```
+
+## Tests
+
+```sh
+bin/test
+# pigment: every test passed
+```
+
+`inspect/decode-gate.lisp` decodes the smallest real image of each kind — PNG, GIF,
+a JPEG with an EXIF orientation, SVG — and checks the pixels that come out, and that
+nonsense input returns NIL.  It needs no fixtures and no network.  `bin/test` is a
+Lisp file that runs on `$LISP` (default `sbcl`), and finds the sibling repos (scribe,
+stencil, webp-pure, cram ...) beside this one.
 
 ## License
 
